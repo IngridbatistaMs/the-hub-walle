@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Usuário - The Hub Wall-E</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="topo-sidebar">
+        <div class="logo">
+          <h2>The Hub Wall-E</h2>
+          <span>Oficina automotiva</span>
+        </div>
+
+        <!-- Botão que só vai aparecer no celular -->
+        <button class="btn-menu" id="btnMenu" type="button">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="menu">
+        <a href="#"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="#" class="ativo"><i class="fa-solid fa-users"></i> Clientes</a>
+        <a href="#"><i class="fa-regular fa-calendar"></i> Agenda</a>
+        <a href="#"><i class="fa-solid fa-box"></i> Estoque</a>
+      </nav>
+
+      <div class="rodape-menu">
+        <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+      </div>
+
+    </aside>
+
+    <main class="conteudo">
+      <section class="card">
+        <div class="cabecalho-card">
+          <div class="icone-topo">
+            <i class="fa-solid fa-wrench"></i>
+          </div>
+          <h2>Cadastrar novo usuário</h2>
+          <p>Cadastre um novo colaborador e defina seu nível de acesso ao sistema.</p>
+        </div>
+
+        <form class="formulario">
+          <div class="linha">
+
+            <div class="campo">
+              <label for="nome">Nome Completo:</label>
+              <div class="input-com-icone">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="nome" placeholder="Digite o nome completo" required>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="cpf">CPF:</label>
+              <div class="input-com-icone">
+                <i class="fa-solid fa-address-card"></i>
+                <input type="text" id="cpf" placeholder="000.000.000-00" required>
+              </div> 
+            </div>
+          </div>
+           
+          <div class="linha">
+            <div class="campo">
+              <label for="email">E-mail:</label>
+              <div class="input-com-icone">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" placeholder="exemplo@email.com" required>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="telefone">Telefone:</label>
+              <div class="input-com-icone">
+                <i class="fa-solid fa-phone"></i>
+                <input type="text" id="telefone" placeholder="(00) 00000-0000" required>
+              </div>
+            </div>
+          </div>
+
+            <div class="campo">
+            <label>Nível de acesso</label>
+            <div class="opcoes-acesso">
+              <label class="opcao-radio"> <!-- radio é a bolinha que fica ao lado de cada opção -->
+                <input type="radio" name="nivel" value="Atendente" required>
+                Atendente
+              </label>
+              <label class="opcao-radio">
+                <input type="radio" name="nivel" value="Mecanico">
+                Mecânico
+              </label>
+              <label class="opcao-radio">
+                <input type="radio" name="nivel" value="Gerente">
+                Gerente
+              </label>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="senha">Crie uma senha</label>
+              <div class="input-com-icone">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="senha" placeholder="••••••••" required>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="confirmar">Confirme a senha</label>
+              <div class="input-com-icone">
+                <i class="fa-solid fa-lock"></i>  
+                <input type="password" id="confirmar" placeholder="••••••••" required>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-salvar">SALVAR</button>
+          <a href="#" class="btn-cancelar">CANCELAR</a>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="../js/menu.js"></script>
+</body>
+</html>

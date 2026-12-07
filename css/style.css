@@ -1,0 +1,294 @@
+/*formatação padrão para todos os elementos da página, não esqueçam!!!*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Coloca a sidebar e o conteúdo lado a lado */
+.container {
+  display: flex;
+  min-height: 100vh; /* Faz com que a altura da página seja de 100% da altura da tela */
+}
+.sidebar {
+  width: 240px;
+  background-color: #5C81AC; /*todos devem usar a mesma cor de fundo da sidebar*/
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.logo{
+    margin-bottom: 32px;
+}
+.logo h2{
+    font-size: 20px;
+}
+.logo span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Espaçamento entre os itens do menu */
+}
+.sidebar a {
+  color: white;
+  text-decoration: none; /* Remove o sublinhado dos links */
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+}
+/* Efeito ao passar o mouse o item fica destacado */
+.sidebar a:hover,
+.sidebar a.ativo {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Empurra o icone de Configurações lá para baixo */
+.rodape-menu {
+  margin-top: auto;
+}
+
+/* 5. Área principal à direita */
+.conteudo {
+  flex: 1;
+  background-color: #f8fafc;
+  padding: 32px;
+  display: flex;
+  justify-content: center; /* Centraliza na horizontal */
+  align-items: center;     /* Centraliza na vertical */
+}
+/* FORMULÁRIO- quem for fazer devee seguir esse padrão */
+.card {
+  background-color: white;
+  width: 100%;
+  max-width: 540px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cabecalho-card {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cabecalho-card h1 {
+  font-size: 24px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.cabecalho-card p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* campos */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* pelo o que eu pesquisei é uma medida em fraçõa, eu tentei usar px mas não deu certo, então pesquisem sobre fr para que todos entendam */
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="tel"],
+.campo input[type="password"] {
+  width: 100%;
+  padding: 10px 12px 10px 38px; /* cima | direita | baixo | esquerda  esta modificando nessa ordem*/
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Muda a cor da borda quando clica no campo para escrever */
+.campo input:focus {
+  border-color: #5b7ba4;
+}
+
+/* NÍVEL DE ACESSO */
+.opcoes-acesso {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.opcao-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* BOTÕES*/
+.btn-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.btn-salvar {
+  width: 100%;
+  padding: 12px;
+  background-color: #5b7ba4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn-salvar:hover {
+  background-color: #4a688f;
+}
+
+.btn-cancelar {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: 12px;
+  background-color: white;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-cancelar:hover {
+  background-color: #f1f5f9;
+}
+
+/* ÍCONE NO TOPO*/
+.icone-topo {
+  width: 50px;
+  height: 50px;
+  background-color: #eaf0f8;
+  color: #5b7ba4;
+  border-radius: 12px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+/* ÍCONE DENTRO DO INPUT*/
+.input-com-icone {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-com-icone i {
+  position: absolute;
+  left: 12px;
+  color: #94a3b8;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.input-com-icone input {
+  padding-left: 38px;
+}
+
+
+/* RESPONSIVIDADE tablet e celular */
+
+@media (max-width: 850px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  /* Coloca a logo na esquerda e o botão na direita */
+  .topo-sidebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    margin-bottom: 0;
+  }
+
+  /* Mostra o botão das 3 barrinhas */
+  .btn-menu {
+    display: block;
+  }
+
+  /* Esconde os links do menu por padrão no celular */
+  .menu,
+  .rodape-menu {
+    display: none;
+  }
+
+  /* No JS foi adicionado a função "aberto" para mostrar o menu */
+  .sidebar.aberto .menu {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+  }
+
+  .sidebar.aberto .rodape-menu {
+    display: block;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .conteudo {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .linha,
+  .opcoes-acesso {
+    grid-template-columns: 1fr;
+  }
+}
