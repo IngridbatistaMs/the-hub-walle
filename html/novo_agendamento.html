@@ -87,30 +87,60 @@
                 </div>
             </section>
             
-            
-            <div class="linha">
-                <div class="campo">
-                <label for="senha">Crie uma senha</label>
-                <div class="input-com-icone">
-                    <i class="fa-solid fa-lock"></i>
-                    <input type="password" id="senha" placeholder="••••••••" required>
-                </div>
+            <section class="card card-largo">
+                <div class="cabecalho-secao">
+                    <h2>Dados do Veículo</h2>
+                    <p>Informe os dados do veículo para vincular ao cadastro do cliente.</p>
                 </div>
 
-                <div class="campo">
-                <label for="confirmar">Confirme a senha</label>
-                <div class="input-com-icone">
-                    <i class="fa-solid fa-lock"></i>  
-                    <input type="password" id="confirmar" placeholder="••••••••" required>
-                </div>
-                </div>
-            </div>
+                <div class="linha-veiculo">
+                    <div class="campo">
+                    <label for="placa">Placa do Veículo:</label>
+                    <div class="input-com-icone">
+                        <i class="fa-solid fa-car"></i>
+                        <input type="text" id="placa" placeholder="XXX-0000" required>
+                    </div>
+                    </div>
 
+                    <div class="campo">
+                    <label for="data">Ano:</label>
+                    <div class="input-com-icone">
+                        <i class="fa-solid fa-calendar"></i>
+                        <input type="text" id="data" placeholder="00/00/0000" required>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="linha-veiculo">
+                    <div class="campo">
+                    <label for="modelo">Modelo:</label>
+                    <div class="input-com-icone">
+                        <i class="fa-solid fa-car"></i>
+                        <input type="text" id="modelo" placeholder="Modelo do veículo" required>
+                    </div>
+                    </div>
+
+                    <div class="campo">
+                    <label for="box">Box:</label>
+                    <div class="input-com-icone">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <input type="text" id="box" placeholder="Box 1" required>
+                    </div>
+                    </div>
+
+                    <div class="campo">
+                    <label for="mecanico">Mecânico:</label>
+                    <div class="input-com-icone">
+                        <i class="fa-solid fa-wrench"></i>
+                        <input type="text" id="mecanico" placeholder="Nome do mecânico" required>
+                    </div>
+                    </div>
+                </div>
+            </section>
             <button type="submit" class="btn-salvar">SALVAR</button>
         </form>
       </section>
     </main>
   </div>
-  <script src="../js/menu.js"></script>
 </body>
 </html>
