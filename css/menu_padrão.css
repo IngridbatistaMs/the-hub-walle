@@ -1,0 +1,56 @@
+/*formatação padrão para todos os elementos da página, não esqueçam!!!*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Coloca a sidebar e o conteúdo lado a lado */
+.container {
+  display: flex;
+  min-height: 100vh; /* Faz com que a altura da página seja de 100% da altura da tela */
+}
+.sidebar {
+  width: 240px;
+  background-color: #5C81AC; /*todos devem usar a mesma cor de fundo da sidebar*/
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.logo{
+    margin-bottom: 32px;
+}
+.logo h2{
+    font-size: 20px;
+}
+.logo span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Espaçamento entre os itens do menu */
+}
+.sidebar a {
+  color: white;
+  text-decoration: none; /* Remove o sublinhado dos links */
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+}
+/* Efeito ao passar o mouse o item fica destacado */
+.sidebar a:hover,
+.sidebar a.ativo {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Empurra o icone de Configurações lá para baixo */
+.rodape-menu {
+  margin-top: auto;
+}
