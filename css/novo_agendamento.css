@@ -1,3 +1,8 @@
+.campo{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 .campo label {
   font-size: 13px;
   font-weight: bold;
@@ -20,7 +25,7 @@
 .campo input:focus {
   border-color: #5b7ba4;
 }
-        
+
 /* BOTÕES*/
 .btn-menu {
   display: none;
@@ -46,24 +51,6 @@
 
 .btn-salvar:hover {
   background-color: #4a688f;
-}
-
-.btn-cancelar {
-  display: block;
-  text-align: center;
-  width: 100%;
-  padding: 12px;
-  background-color: white;
-  color: #64748b;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.btn-cancelar:hover {
-  background-color: #f1f5f9;
 }
 
 /* ÍCONE NO TOPO*/
@@ -105,6 +92,7 @@
   align-items: stretch;
   gap: 24px;
   padding: 32px 40px;
+  background-color: #f8fafc;
 }
 
 .topo-pagina {
@@ -113,16 +101,17 @@
   align-items: center;
   width: 100%;
   max-width: 960px;
-  margin: 0 auto;
+  margin: 0 auto 16px auto;
 }
 
 .topo-pagina h1 {
   font-size: 26px;
   color: #1e293b;
+  margin: 0;
 }
 
 .btn-voltar {
-    display: inline-block;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
@@ -137,4 +126,52 @@
 }
 .btn-voltar:hover {
     background-color: #f1f5f9;
+}
+.form-agendamento {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.card{
+    background-color: white;
+    padding: 28px 32px;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+.card-largo {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cabecalho-secao h2{
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+.cabecalho-secao p{
+    font-size: 13px;
+    color: #64748b;
+}
+.linha{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.linha-veiculo {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+}
+.acoes-form {
+  display: flex;
+  justify-content: center;
+  
+}
+.acoes-form .btn-salvar {
+  width: 300px;
 }
