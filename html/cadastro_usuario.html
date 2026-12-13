@@ -46,14 +46,14 @@
           <p>Cadastre um novo colaborador e defina seu nível de acesso ao sistema.</p>
         </div>
 
-        <form class="formulario">
+        <form class="formulario" onsubmit="processar_cadastro(event);">
           <div class="linha">
 
             <div class="campo">
               <label for="nome">Nome Completo:</label>
               <div class="input-com-icone">
                 <i class="fa-solid fa-user"></i>
-                <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                <input type="text" id="nome" name="nome" placeholder="Digite o nome completo" required>
               </div>
             </div>
 
@@ -61,7 +61,7 @@
               <label for="cpf">CPF:</label>
               <div class="input-com-icone">
                 <i class="fa-solid fa-address-card"></i>
-                <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
               </div> 
             </div>
           </div>
@@ -71,7 +71,7 @@
               <label for="email">E-mail:</label>
               <div class="input-com-icone">
                 <i class="fa-solid fa-envelope"></i>
-                <input type="email" id="email" placeholder="exemplo@email.com" required>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
               </div>
             </div>
 
@@ -79,7 +79,7 @@
               <label for="telefone">Telefone:</label>
               <div class="input-com-icone">
                 <i class="fa-solid fa-phone"></i>
-                <input type="text" id="telefone" placeholder="(00) 00000-0000" required>
+                <input type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
               </div>
             </div>
           </div>
@@ -88,15 +88,15 @@
             <label>Nível de acesso</label>
             <div class="opcoes-acesso">
               <label class="opcao-radio"> <!-- radio é a bolinha que fica ao lado de cada opção -->
-                <input type="radio" name="nivel" value="Atendente" required>
+                <input type="radio" name="atendente" value="Atendente" required>
                 Atendente
               </label>
               <label class="opcao-radio">
-                <input type="radio" name="nivel" value="Mecanico">
+                <input type="radio" name="mecanico" value="Mecanico">
                 Mecânico
               </label>
               <label class="opcao-radio">
-                <input type="radio" name="nivel" value="Gerente">
+                <input type="radio" name="gerente" value="Gerente">
                 Gerente
               </label>
             </div>
@@ -107,7 +107,7 @@
               <label for="senha">Crie uma senha</label>
               <div class="input-com-icone">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" id="senha" placeholder="••••••••" required>
+                <input type="password" id="senha" name="senha" placeholder="••••••••" required>
               </div>
             </div>
 
@@ -115,16 +115,18 @@
               <label for="confirmar">Confirme a senha</label>
               <div class="input-com-icone">
                 <i class="fa-solid fa-lock"></i>  
-                <input type="password" id="confirmar" placeholder="••••••••" required>
+                <input type="password" id="confirmar" name="confirmar" placeholder="••••••••" required>
               </div>
             </div>
           </div>
 
           <button type="submit" class="btn-salvar">SALVAR</button>
-          <a href="#" class="btn-cancelar">CANCELAR</a>
+          <button onclick="window.history.back();" class="btn-cancelar">CANCELAR</button>
         </form>
       </section>
     </main>
   </div>
+
+  <script src="../js/cadastro_usuario.js"></script>
 </body>
 </html>
