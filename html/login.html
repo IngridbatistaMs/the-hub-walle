@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - The Hub Wall-E</title>
+
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="card">
+
+            <div class="icone">
+                🔧
+            </div>
+
+            <h1>The Hub Wall-E</h1>
+
+            <p>Faça login para acessar o painel de gestão da oficina.</p>
+
+            <form id="formLogin">
+
+                <div class="campo">
+                    <label for="email">Email ou CPF</label>
+                    <input
+                        type="text"
+                        id="email"
+                        name="email"
+                        placeholder="email@exemplo.com ou CPF"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <a href="#" class="cadastro">
+                Novo usuário? Cadastre-se
+            </a>
+
+        </section>
+    </main>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>
