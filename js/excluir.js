@@ -27,10 +27,10 @@ async function excluirVeiculo(id) {
     } 
 } 
 
-const [idArg] = process.argv.slice(2); 
+/*const [idArg] = process.argv.slice(2); 
 if (!idArg) {    
     console.log("Uso: node excluir.js <id>");    
     process.exitCode = 1; 
 } else {    
     excluirVeiculo(Number(idArg)); 
-}
+}*/

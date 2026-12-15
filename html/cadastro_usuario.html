@@ -87,16 +87,18 @@
             <div class="campo">
             <label>Nível de acesso</label>
             <div class="opcoes-acesso">
-              <label class="opcao-radio"> <!-- radio é a bolinha que fica ao lado de cada opção -->
-                <input type="radio" name="atendente" value="Atendente" required>
+              <label class="opcao-radio" for="atendente"> <!-- radio é a bolinha que fica ao lado de cada opção -->
+                <input type="radio" id="atendente" name="nivelAcesso" value="Atendente" checked>
                 Atendente
               </label>
-              <label class="opcao-radio">
-                <input type="radio" name="mecanico" value="Mecanico">
-                Mecânico
-              </label>
-              <label class="opcao-radio">
-                <input type="radio" name="gerente" value="Gerente">
+              <div>
+                <label class="opcao-radio" for="mecanico">
+                  <input type="radio" id="mecanico" name="nivelAcesso" value="Mecanico">
+                  Mecânico
+                </label>
+              </div>
+              <label class="opcao-radio" for="gerente">
+                <input type="radio" id="gerente" name="nivelAcesso" value="Gerente">
                 Gerente
               </label>
             </div>

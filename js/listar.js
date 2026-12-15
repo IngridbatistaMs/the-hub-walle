@@ -25,4 +25,4 @@ async function listarVeiculos() {
     } 
 } 
 
-listarVeiculos();
+//listarVeiculos();

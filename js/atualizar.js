@@ -32,10 +32,10 @@ async function atualizarVeiculo(id, placa, modelo, ano, cor, cliente_id) {
     } 
 } 
 
-const [idArg, placa, modelo, ano, cor, cliente_id] = process.argv.slice(2); 
+/*const [idArg, placa, modelo, ano, cor, cliente_id] = process.argv.slice(2); 
 if (!idArg || !placa || !modelo || !ano || !cor || !cliente_id) {    
     console.log('Uso: node atualizar.js <id> <placa> "<modelo>" <ano> "<cor>" <cliente_id>');    
     process.exitCode = 1; 
 } else {    
     atualizarVeiculo(Number(idArg), placa, modelo, ano, cor, cliente_id); 
-}
+}*/

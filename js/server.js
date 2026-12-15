@@ -39,6 +39,16 @@ function arquivoEstatico(req, res){
 }
 
 const servidor = http.createServer(async (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:5500');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+    if (req.method === 'OPTIONS') {
+        res.writeHead(204);
+        res.end();
+        return;
+    }
+
     const [rota, id] = req.url.split('/').filter(Boolean).slice(1);
 
     try {
@@ -53,10 +63,10 @@ const servidor = http.createServer(async (req, res) => {
             const[categorias] = await conexao.query('SELECT id_categoria, nome FROM categorias ORDER BY nome');
             await conexao.end();
         }
-        if(req.method === 'POST' && rota === 'produtos'){
-            const{nome, preco, estoque, id_categoria} = await lerCorpo(req);
-            const novoId = await inserir(nome, preco, estoque, id_categoria);
-            return responder(res, 201,{mensagem: `Produto cadastrado com id ${novoId}.`});
+        if(req.method === 'POST' && rota === 'usuarios'){
+            const{nome, cpf, email, telefone, nivelAcesso, senha} = await lerCorpo(req);
+            const novoId = await inserir.inserirUsuario(nome, cpf, email, telefone, nivelAcesso, senha);
+            return responder(res, 201,{mensagem: `Usuario cadastrado com id ${novoId}.`});
         }
         if(req.method === 'PUT' && rota === 'produtos' && id){
             const {preco} = await lerCorpo(req);
@@ -70,8 +80,15 @@ const servidor = http.createServer(async (req, res) => {
             return responder(res, 200,{mensagem: `Produto ${id} excluido.`});
         }
 
+        console.log(rota);
+        
         responder(res,404,{erro: "Rota não encontrada."})
     }catch(erro){
-        responder(res,404,{erro: erro.message});
+        console.error('Erro no servidor:', erro);
+        responder(res, 500, {erro: erro.message});
     }
+});
+
+servidor.listen(PORTA, () => {
+  console.log('Rodando em http://localhost:3000');
 });

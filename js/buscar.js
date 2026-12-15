@@ -30,10 +30,10 @@ async function buscarVeiculo(id) {
     }
 }
 
-const [idArg] = process.argv.slice(2);
+/*const [idArg] = process.argv.slice(2);
 if (!idArg) {
     console.log("Uso: node buscar.js <id>");
     process.exitCode = 1;
 } else {
     buscarVeiculo(Number(idArg));
-}
+}*/
