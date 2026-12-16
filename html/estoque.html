@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque - The Hub Wall-E</title>
+  <link rel="stylesheet" href="../css/atendimentos.css">
+</head>
+<body>
+
+  <!-- Menu lateral -->
+  <aside class="menu">
+    <div class="logo">
+      <span class="logo-icone" data-icone="chave"></span>
+      <div>
+        <strong>The Hub Wall-E</strong>
+        <small>Oficina automotiva</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="atendimentos.html"><span data-icone="casa"></span> Início</a>
+      <a href="#" class="em-breve"><span data-icone="pessoas"></span> Clientes</a>
+      <a href="#" class="em-breve"><span data-icone="agenda"></span> Agenda</a>
+      <a href="estoque.html" class="ativo"><span data-icone="caixa"></span> Estoque</a>
+    </nav>
+
+    <a href="#" class="em-breve config"><span data-icone="engrenagem"></span> Configurações</a>
+  </aside>
+
+  <!-- Conteúdo da página -->
+  <main>
+    <header class="topo">
+      <div>
+        <h1>Estoque</h1>
+        <p class="subtitulo">Acompanhe peças, produtos e níveis de reposição da oficina.</p>
+      </div>
+      <button class="botao botao-branco" id="btnSair"><span data-icone="sair"></span> Sair</button>
+    </header>
+
+    <!-- Cartões de resumo -->
+    <section class="resumos">
+      <div class="resumo">
+        <span class="quadrado" data-icone="caixa"></span>
+        <div>
+          <p>Itens cadastrados</p>
+          <strong id="totalItens">184</strong>
+          <small>+8 neste mês</small>
+        </div>
+      </div>
+      <div class="resumo">
+        <span class="quadrado" data-icone="caixas"></span>
+        <div>
+          <p>Unidades em estoque</p>
+          <strong id="totalUnidades">1.248</strong>
+          <small>Atualizado agora</small>
+        </div>
+      </div>
+      <div class="resumo alerta">
+        <span class="quadrado" data-icone="aviso"></span>
+        <div>
+          <p>Estoque baixo</p>
+          <strong id="totalBaixo">12</strong>
+          <small>Requer atenção</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <div class="cabecalho-cartao">
+        <div>
+          <h2>Itens em estoque</h2>
+          <p class="subtitulo"><span id="textoItens">184</span> itens cadastrados • última atualização hoje, às <span id="hora">10:42</span></p>
+        </div>
+        <button class="botao botao-azul botao-grande" id="btnNovoItem"><span data-icone="mais"></span> CADASTRAR NOVO ITEM</button>
+      </div>
+
+      <form id="formItem" class="formulario escondido">
+        <input type="text" id="nomeItem" placeholder="Nome do produto" required>
+        <input type="text" id="detalhe" placeholder="Aplicação">
+        <select id="categoriaItem" required></select>
+        <input type="text" id="codigo" placeholder="Código" required>
+        <input type="text" id="local" placeholder="Local" required>
+        <input type="number" id="quantidade" placeholder="Quantidade" min="0" required>
+        <button type="submit" class="botao botao-azul">Salvar</button>
+      </form>
+
+      <div class="linha">
+        <div class="campo-busca">
+          <span data-icone="lupa"></span>
+          <input type="text" id="buscaItem" placeholder="Buscar por nome, código ou aplicação">
+        </div>
+        <select id="filtroCategoria">
+          <option value="">Todas as categorias</option>
+        </select>
+        <select id="filtroStatus">
+          <option value="">Todos os status</option>
+          <option>Em estoque</option>
+          <option>Estoque baixo</option>
+          <option>Sem estoque</option>
+        </select>
+        <button class="botao botao-branco" id="btnLimpar"><span data-icone="filtro"></span> Limpar filtros</button>
+      </div>
+
+      <div class="area-tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Categoria</th>
+              <th>Código</th>
+              <th>Local</th>
+              <th>Qtd.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/estoque.js"></script>
+</body>
+</html>

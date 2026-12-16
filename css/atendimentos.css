@@ -1,0 +1,370 @@
+/* ===== Configurações gerais ===== */
+:root {
+  --azul: #5c81ad;
+  --azul-claro: #eaf4fb;
+  --texto: #0f172a;
+  --cinza: #64748b;
+  --borda: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  font-family: Roboto, Arial, sans-serif;
+  background: #f7fafc;
+  color: var(--texto);
+}
+
+.escondido {
+  display: none !important;
+}
+
+/* Tamanho dos ícones */
+svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+/* ===== Menu lateral ===== */
+.menu {
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--azul);
+  color: white;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+}
+
+.logo-icone {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.menu .config {
+  margin-top: auto; /* empurra para o fim do menu */
+}
+
+/* ===== Conteúdo ===== */
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 45px;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.subtitulo {
+  color: var(--cinza);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+.cartao {
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.cabecalho-cartao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botao:hover {
+  filter: brightness(0.95);
+}
+
+.botao svg {
+  width: 14px;
+  height: 14px;
+}
+
+.botao-azul {
+  background: var(--azul);
+  color: white;
+}
+
+.botao-branco {
+  background: white;
+  color: var(--azul);
+  border-color: #cbd5e1;
+}
+
+.botao-grande {
+  padding: 12px 30px;
+}
+
+.botao-cadastrar {
+  width: 270px;
+  padding: 12px;
+  margin-top: 15px;
+}
+
+/* ===== Campos ===== */
+.linha {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.campo-busca {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: var(--cinza);
+}
+
+.campo-busca input {
+  flex: 1;
+  border: none;
+  outline: none;
+  height: 38px;
+}
+
+select,
+.formulario input {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: var(--cinza);
+}
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+/* ===== Lista de clientes ===== */
+.etiqueta-placa {
+  background: var(--azul-claro);
+  color: var(--azul);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#listaClientes {
+  margin-top: 15px;
+}
+
+.cliente {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.cliente .dados {
+  flex: 1;
+}
+
+.cliente small,
+td small {
+  display: block;
+  color: var(--cinza);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.quadrado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+/* ===== Estoque ===== */
+.resumos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.resumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 15px;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.resumo p {
+  font-size: 11px;
+  color: var(--cinza);
+}
+
+.resumo strong {
+  display: block;
+  font-size: 22px;
+}
+
+.resumo small {
+  font-size: 10px;
+  color: var(--azul);
+}
+
+.alerta .quadrado {
+  background: #fff6e0;
+  color: #a16207;
+}
+
+.alerta small {
+  color: #a16207;
+}
+
+.area-tabela {
+  margin-top: 15px;
+  overflow-x: auto; /* rolagem lateral em telas pequenas */
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+th {
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--cinza);
+  background: #f1f5f9;
+  padding: 12px;
+}
+
+td {
+  padding: 9px 12px;
+  border-top: 1px solid var(--borda);
+}
+
+.produto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.verde    { background: #e8f7ef; color: #15803d; }
+.amarelo  { background: #fff6e0; color: #a16207; }
+.vermelho { background: #fdeeee; color: #b91c1c; }
+
+/* ===== Telas pequenas (celular) ===== */
+@media (max-width: 750px) {
+  body {
+    flex-direction: column;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .resumos {
+    grid-template-columns: 1fr;
+  }
+}

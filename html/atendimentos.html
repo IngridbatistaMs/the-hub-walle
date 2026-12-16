@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimentos - The Hub Wall-E</title>
+  <link rel="stylesheet" href="../css/atendimentos.css">
+</head>
+<body>
+
+  <!-- Menu lateral -->
+  <aside class="menu">
+    <div class="logo">
+      <span class="logo-icone" data-icone="chave"></span>
+      <div>
+        <strong>The Hub Wall-E</strong>
+        <small>Oficina automotiva</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html" class="ativo"><span data-icone="casa"></span> Início</a>
+      <a href="#" class="em-breve"><span data-icone="pessoas"></span> Clientes</a>
+      <a href="#" class="em-breve"><span data-icone="agenda"></span> Agenda</a>
+      <a href="estoque.html"><span data-icone="caixa"></span> Estoque</a>
+    </nav>
+
+    <a href="#" class="em-breve config"><span data-icone="engrenagem"></span> Configurações</a>
+  </aside>
+
+  <!-- Conteúdo da página -->
+  <main>
+    <header class="topo">
+      <h1>Atendimentos</h1>
+      <button class="botao botao-branco" id="btnSair"><span data-icone="sair"></span> Sair</button>
+    </header>
+
+    <section class="cartao">
+      <h2>Buscar cliente</h2>
+      <p class="subtitulo">Digite a placa ou CPF para localizar o cliente e iniciar um novo atendimento.</p>
+
+      <form id="formBusca" class="linha">
+        <div class="campo-busca">
+          <span data-icone="lupa"></span>
+          <input type="text" id="campoBusca" placeholder="Digite a placa ou CPF">
+        </div>
+        <button type="submit" class="botao botao-azul botao-grande"><span data-icone="lupa"></span> BUSCAR</button>
+      </form>
+
+      <button class="botao botao-branco botao-cadastrar" id="btnCadastrar"><span data-icone="mais"></span> CADASTRAR</button>
+
+      <!-- Formulário escondido: aparece ao clicar em CADASTRAR -->
+      <form id="formCliente" class="formulario escondido">
+        <input type="text" id="nome" placeholder="Nome" required>
+        <input type="text" id="cpf" placeholder="CPF" required>
+        <input type="text" id="telefone" placeholder="Telefone" required>
+        <input type="text" id="placa" placeholder="Placa" required>
+        <button type="submit" class="botao botao-azul">Salvar</button>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <div class="cabecalho-cartao">
+        <div>
+          <h2>Resultados</h2>
+          <p class="subtitulo">Selecione um cliente para continuar o atendimento.</p>
+        </div>
+        <span class="etiqueta-placa"><span data-icone="carro"></span> <span id="textoPlaca">PLACA: XXX-0000</span></span>
+      </div>
+
+      <div id="listaClientes"></div>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/clientes.js"></script>
+</body>
+</html>
