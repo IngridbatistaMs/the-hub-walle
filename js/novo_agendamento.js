@@ -2,7 +2,6 @@ async function processar_agendamento(event) {
     event.preventDefault(); // Impede o envio do formulário para evitar recarregamento da página
     const formData = new FormData(event.target); // Obtém os dados do formulário
 
-
     const nome = formData.get('nome');
     const cpf = formData.get('cpf');
     const email = formData.get('email');

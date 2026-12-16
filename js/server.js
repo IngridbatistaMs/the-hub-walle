@@ -70,15 +70,13 @@ const servidor = http.createServer(async (req, res) => {
             return responder(res, 201,{mensagem: `Usuario cadastrado com id ${novoId}.`});
         }
         if(req.method === 'POST' && rota === 'agendamentos'){
-            const{
-                nome, cpf, email, telefone, placa, data, hora,  modelo, box, mecanico
-            } = await lerCorpo(req);
-            if(!nome || !cpf || !placa || !data || !hora){
-                return responder(res, 400, {erro: 'Preencha todos os campos.'});
+            const{nome, cpf, email, telefone, placa, data, hora, modelo, box, mecanico} = await lerCorpo(req);
+            if(!nome || !cpf || !email || !telefone || !placa || !data || !hora || !modelo || !box || !mecanico){
+                return responder(res, 400, {erro: 'Preencha todos os campos obrigatórios.'});
             }
-            const novoId = await inserir.inserirAgendamento({
+            const novoId = await inserir.inserirAgendamento(
                 nome, cpf, email, telefone, placa, data, hora, modelo, box, mecanico
-            });
+            );
             return responder(res, 201, {
                 mensagem: 'Agendamento realizado com sucesso',
                 id: novoId
