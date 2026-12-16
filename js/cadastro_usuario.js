@@ -36,6 +36,7 @@ async function processar_cadastro(event) {
 
             const criado = await resposta.json();
             console.log("Criado:", criado);
+            alert("Usuário cadastrado com sucesso!"); event.target.reset();
         } catch (erro) {
             console.error("Falha ao enviar dados:", erro.message);
         }
