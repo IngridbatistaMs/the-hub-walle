@@ -33,7 +33,8 @@ function arquivoEstatico(req, res){
         '.js': 'application/javascript'};
     fs.readFile(caminho, (erro, conteudo) => {
         if(erro) { res.writeHead(404); res.end('Arquivo não encontrado');return; }
-        res.writeHead(200, {'Content-Type': tipos[path.extname(caminho)] || 'text/plain'} +'; charset=utf-8');
+        const tipo = tipos[path.extname(caminho)] || 'text/plain';
+        res.writeHead(200, {'Content-Type': `${tipo}; charset=utf-8`});
         res.end(conteudo);
     });
 }
@@ -67,6 +68,21 @@ const servidor = http.createServer(async (req, res) => {
             const{nome, cpf, email, telefone, nivelAcesso, senha} = await lerCorpo(req);
             const novoId = await inserir.inserirUsuario(nome, cpf, email, telefone, nivelAcesso, senha);
             return responder(res, 201,{mensagem: `Usuario cadastrado com id ${novoId}.`});
+        }
+        if(req.method === 'POST' && rota === 'agendamentos'){
+            const{
+                nome, cpf, email, telefone, placa, data, hora,  modelo, box, mecanico
+            } = await lerCorpo(req);
+            if(!nome || !cpf || !placa || !data || !hora){
+                return responder(res, 400, {erro: 'Preencha todos os campos.'});
+            }
+            const novoId = await inserir.inserirAgendamento({
+                nome, cpf, email, telefone, placa, data, hora, modelo, box, mecanico
+            });
+            return responder(res, 201, {
+                mensagem: 'Agendamento realizado com sucesso',
+                id: novoId
+            });
         }
         if(req.method === 'PUT' && rota === 'produtos' && id){
             const {preco} = await lerCorpo(req);

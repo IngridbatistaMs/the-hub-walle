@@ -44,7 +44,7 @@
         </a>
       </header>
 
-        <form class="form-agendamento">
+        <form class="form-agendamento" onsubmit="processar_agendamento(event)">
           <section class="card card-largo">
                 <div class="cabecalho-secao">
                     <h2>Dados do Cliente</h2>
@@ -109,6 +109,14 @@
                         <input type="text" id="data" placeholder="00/00/0000" required>
                     </div>
                     </div>
+
+                    <div class="campo">
+                    <label for="time">Hora:</label>
+                    <div class="input-com-icone">
+                        <i class="fa-solid fa-clock"></i>
+                        <input type="text" id="data" placeholder="00:00" required>
+                    </div>
+                    </div>
                 </div>
 
                 <div class="linha-veiculo">
@@ -143,5 +151,6 @@
         </form>
     </main>
   </div>
+  <script src=""></script>
 </body>
 </html>

@@ -50,7 +50,32 @@ async function inserirVeiculo(placa, modelo, ano, cor, cliente_id) {
         }
     }
 }
-module.exports = { inserirUsuario, inserirVeiculo };
+async function inserirAgendamento(nome, cpf, email, telefone, placa, data, hora, modelo, box, mecanico) {
+    let conexao;
+    try {
+        if (!nome || !cpf || !email || !telefone || !placa || !data || !hora || !modelo || !box || !mecanico) {
+            throw new Error("Todos os campos são obrigatórios: nome, cpf, email, telefone, placa, data, hora,  modelo, box, mecanico");
+        }
+        conexao = await conectar();
+        const sql = `
+            INSERT INTO ordens_servico (data_agendamento, box, status_os, veiculo_id, mecanico_id, atendente_id)
+            VALUES (?, ?, ?, ?, ?, ?)
+        `;
+        const valores = [ nome, cpf, email, Number(telefone), placa, data, hora, modelo, box, mecanico];
+        const [resultado] = await conexao.execute(sql, valores);
+        
+        console.log("Agendamento realizado com sucesso!");
+        console.log("ID do agendamento gerado:", resultado.insertId);
+        return resultado.insertId;
+    } catch (erro) {
+        console.error("Erro ao inserir o agendamento:", erro.message);
+    } finally {
+        if (conexao) {
+            await conexao.end();
+        }
+    }
+}
+module.exports = { inserirUsuario, inserirVeiculo, inserirAgendamento };
 
 /*const [placa, modelo, ano, cor, cliente_id] = process.argv.slice(2);
 if (!placa || !modelo || !ano || !cor || !cliente_id) {
