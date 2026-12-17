@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Serviços - The Hub Wall-E</title>
+
+    <link rel="stylesheet" href="../css/menu_padrao.css">
+    <link rel="stylesheet" href="../css/agenda.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>🔧 The Hub Wall-E</h2>
+                <span>Oficina automotiva</span>
+            </div>
+
+            <nav class="menu">
+                <a href="#">⌂ Início</a>
+                <a href="#">♧ Clientes</a>
+                <a href="#" class="ativo">▦ Agenda</a>
+                <a href="#">⬡ Estoque</a>
+            </nav>
+
+            <div class="rodape-menu">
+                <a href="#">⚙ Configurações</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo">
+
+            <header class="cabecalho">
+                <h1>Agenda de Serviços</h1>
+
+                <button class="btn-sair" type="button">
+                    ↪ Sair
+                </button>
+            </header>
+
+            <section class="agenda">
+
+                <div class="agenda-topo">
+                    <div>
+                        <h2>Agenda de Serviços</h2>
+                        <p>Organize horários, boxes e novos agendamentos com clareza.</p>
+                    </div>
+
+                    <a href="novo_agendamento.html" class="btn-novo">
+                        + NOVO AGENDAMENTO
+                    </a>
+                </div>
+
+                <!-- QUADRO DE HORÁRIOS -->
+                <div class="tabela-agenda">
+
+                    <div class="tabela-cabecalho">
+                        <div>Horários</div>
+
+                        <div>
+                            <span>Box-01</span>
+                            <strong>Mecânico</strong>
+                        </div>
+
+                        <div>
+                            <span>Box-02</span>
+                            <strong>Mecânico</strong>
+                        </div>
+                    </div>
+
+                    <div class="linha-horario">
+                        <div class="horario">09:00</div>
+
+                        <div class="disponivel" data-horario="09:00" data-box="Box-01">
+                            Disponível
+                        </div>
+
+                        <div class="disponivel" data-horario="09:00" data-box="Box-02">
+                            Disponível
+                        </div>
+                    </div>
+
+                    <div class="linha-horario">
+                        <div class="horario">10:00</div>
+
+                        <div class="disponivel" data-horario="10:00" data-box="Box-01">
+                            Disponível
+                        </div>
+
+                        <div class="disponivel" data-horario="10:00" data-box="Box-02">
+                            Disponível
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/agenda.js"></script>
+
+</body>
+</html>
