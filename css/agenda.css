@@ -1,0 +1,151 @@
+
+body {
+    background-color: #F5F6F8;
+    color: #263445;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.conteudo {
+    flex: 1;
+    padding: 32px 40px;
+    min-width: 0;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.cabecalho h1 {
+    font-size: 26px;
+    color: #263445;
+}
+
+.btn-sair {
+    background: white;
+    border: 1px solid #DCE1E8;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #263445;
+    cursor: pointer;
+}
+
+/* ÁREA DA AGENDA */
+.agenda {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.agenda-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.agenda-topo h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.agenda-topo p {
+    color: #84909D;
+    font-size: 14px;
+}
+
+/* BOTÃO NOVO AGENDAMENTO */
+.btn-novo {
+    background-color: #5C81AC;
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.btn-novo:hover {
+    background-color: #496F9B;
+}
+
+/* QUADRO DE HORÁRIOS */
+.tabela-agenda {
+    border: 1px solid #E5E9EF;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tabela-cabecalho,
+.linha-horario {
+    display: grid;
+    grid-template-columns: 130px 1fr 1fr;
+    text-align: center;
+}
+
+.tabela-cabecalho {
+    background-color: #F1F4F8;
+    font-weight: bold;
+    color: #35465A;
+}
+
+.tabela-cabecalho > div {
+    padding: 18px;
+    border-right: 1px solid #E1E6ED;
+}
+
+.tabela-cabecalho span,
+.tabela-cabecalho strong {
+    display: block;
+}
+
+.tabela-cabecalho strong {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #84909D;
+}
+
+.linha-horario > div {
+    padding: 25px 15px;
+    border-top: 1px solid #E5E9EF;
+    border-right: 1px solid #E5E9EF;
+}
+
+.horario {
+    background-color: #F8F9FB;
+    font-weight: bold;
+    color: #35465A;
+}
+
+.disponivel {
+    color: #5B9B72;
+    background-color: #F8FCF9;
+    font-size: 14px;
+}
+.logo h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icone-logo {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.icone-logo svg {
+    width: 18px;
+    height: 18px;
+}
