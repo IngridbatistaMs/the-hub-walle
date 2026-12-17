@@ -11,7 +11,8 @@ async function inserirUsuario(nome, cpf, email, telefone, nivelAcesso, senha) {
             INSERT INTO usuarios (nome_completo, cpf, email, telefone, nivel_acesso, senha)
             VALUES (?, ?, ?, ?, ?, ?)
         `;
-        const valores = [ nome, cpf, email, Number(telefone), nivelAcesso, senha];
+        const telefoneLimpo = telefone.replace(/\D/g, "");
+        const valores = [ nome, cpf, email, telefoneLimpo, nivelAcesso, senha];
         const [resultado] = await conexao.execute(sql, valores);
         
         console.log("Usuário cadastrado com sucesso!");
@@ -19,6 +20,7 @@ async function inserirUsuario(nome, cpf, email, telefone, nivelAcesso, senha) {
         return resultado.insertId;
     } catch (erro) {
         console.error("Erro ao inserir usuário:", erro.message);
+        throw erro;
     } finally {
         if (conexao) {
             await conexao.end();
